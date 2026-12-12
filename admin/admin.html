@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم أورا كلينك</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23083b3c'/%3E%3Cpath d='M32 14c-6-4-14-3-17 2-3 6 0 12 1 18 1 6 1 16 5 16 3 0 2-9 5-11 2-2 4-2 6 0 3 2 2 11 5 11 4 0 4-10 5-16 1-6 4-12 1-18-3-5-11-6-17-2z' fill='none' stroke='%23e2c275' stroke-width='3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="login"><div class="lbox">
+  <div class="m"><svg width="26" height="26" viewBox="0 0 64 64" fill="none"><path d="M32 14c-6-4-14-3-17 2-3 6 0 12 1 18 1 6 1 16 5 16 3 0 2-9 5-11 2-2 4-2 6 0 3 2 2 11 5 11 4 0 4-10 5-16 1-6 4-12 1-18-3-5-11-6-17-2z" stroke="#d8b463" stroke-width="2.4"/></svg></div>
+  <h2>لوحة تحكم أورا كلينك</h2>
+  <p>ادخل كلمة السر عشان تبدأ</p>
+  <input id="pw" type="password" placeholder="••••••••" autocomplete="off">
+  <div class="lerr" id="lerr"></div>
+  <div class="hint">كلمة السر التجريبية: aura2026</div>
+</div></div>
+
+<div id="app">
+  <aside>
+    <div class="brand"><i>A</i><span>أورا كلينك<br><span style="font-size:10px;color:var(--dim);letter-spacing:2px">CONTROL PANEL</span></span></div>
+    <nav>
+      <button class="on" data-v="ov">نظرة عامة</button>
+      <button data-v="bk">الحجوزات</button>
+      <button data-v="sv">الخدمات والأسعار</button>
+      <button data-v="of">العروض</button>
+      <button data-v="ed">الأطباء</button>
+      <button data-v="tx">نصوص الموقع</button>
+      <button data-v="im">الصور</button>
+      <button data-v="st">بيانات العيادة</button>
+      <button data-v="bk2">نسخة احتياطية</button>
+    </nav>
+  </aside>
+  <main>
+    <div class="top"><div><h1 id="ttl">نظرة عامة</h1><div class="sub" id="sub">ملخص سريع للي بيحصل في العيادة</div></div>
+      <div style="display:flex;gap:10px"><a class="btn ghost" href="../index.html">الموقع ↗</a><button class="btn ghost" id="out">خروج</button></div></div>
+
+    <section class="view on" id="v-ov">
+      <div class="kpis">
+        <div class="kpi"><b id="k1">0</b><span>حجوزات جديدة</span></div>
+        <div class="kpi"><b id="k2">0</b><span>حجوزات مؤكدة</span></div>
+        <div class="kpi"><b id="k3">0</b><span>إجمالي الحجوزات</span></div>
+        <div class="kpi"><b id="k4">0</b><span>خدمات معروضة</span></div>
+      </div>
+      <div class="panel"><h3>آخر الحجوزات</h3><table><thead><tr><th>الاسم</th><th>الخدمة</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="lastb"></tbody></table></div>
+    </section>
+
+    <section class="view" id="v-bk">
+      <div class="panel"><h3>كل الحجوزات</h3><table><thead><tr><th>الاسم</th><th>الموبايل</th><th>الخدمة</th><th>التاريخ</th><th>الوقت</th><th>الحالة</th><th></th></tr></thead><tbody id="bktb"></tbody></table></div>
+    </section>
+
+    <section class="view" id="v-sv">
+      <div class="panel"><h3>الخدمات والأسعار</h3><div class="list" id="svlist"></div>
+        <div style="margin-top:14px;display:flex;gap:10px"><button class="btn gold" id="addsv">+ خدمة جديدة</button><button class="btn ghost" id="savesv">حفظ</button></div></div>
+    </section>
+
+    <section class="view" id="v-of">
+      <div class="panel"><h3>العروض</h3><div class="list" id="oflist"></div>
+        <div style="margin-top:14px;display:flex;gap:10px"><button class="btn gold" id="addof">+ عرض جديد</button><button class="btn ghost" id="saveof">حفظ</button></div></div>
+    </section>
+
+    <section class="view" id="v-ed">
+      <div class="panel"><h3>الأطباء</h3>
+        <p class="hint2">كل دكتور هنا بيظهر في قسم الأطباء على الموقع. تقدر تغيّر الاسم والتخصص والنبذة ولينك الصورة، أو تحذف وتضيف.</p>
+        <div class="dlist" id="doclist"></div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn gold" id="adddoc">+ دكتور جديد</button><button class="btn ghost" id="savedoc">حفظ الأطباء</button></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-tx">
+      <div class="panel"><h3>نصوص الموقع</h3>
+        <p class="hint2">كل عنوان وكل جملة على الموقع بتتعدل من هنا. بعد الحفظ، افتح الموقع في نفس المتصفح وهتلاقي التعديل ظاهر.</p>
+        <div id="txlist"></div>
+        <button class="btn gold" id="savetx" style="margin-top:6px">حفظ النصوص</button>
+      </div>
+    </section>
+
+    <section class="view" id="v-im">
+      <div class="panel"><h3>الصور</h3>
+        <p class="hint2">حط لينك صورة مباشر (من Pexels أو أي لينك صورة). الصورة الحالية ظاهرة جنب كل خانة وبتتغير وانت بتكتب. صور الدكاترة في تاب الأطباء.</p>
+        <div class="imlist" id="imlist"></div>
+        <button class="btn gold" id="saveim" style="margin-top:6px">حفظ الصور</button>
+      </div>
+    </section>
+
+    <section class="view" id="v-st">
+      <div class="panel"><h3>بيانات العيادة</h3>
+        <div class="row"><div><label>اسم العيادة</label><input id="c-name"></div><div><label>رقم الهاتف</label><input id="c-phone"></div></div>
+        <div class="row"><div><label>رقم الواتساب (بصيغة دولية)</label><input id="c-wa"></div><div><label>العنوان</label><input id="c-addr"></div></div>
+        <div style="margin-bottom:12px"><label>المواعيد</label><input id="c-hours"></div>
+        <button class="btn gold" id="savest">حفظ البيانات</button>
+      </div>
+      <div class="panel"><h3>كلمة السر</h3>
+        <div class="row"><div><label>كلمة السر الحالية</label><input id="p-old" type="password"></div><div><label>الجديدة</label><input id="p-new" type="password"></div></div>
+        <button class="btn ghost" id="savepw">تغيير كلمة السر</button>
+        <p class="hint2" style="margin-top:12px;margin-bottom:0">بعد التغيير، كلمة السر الجديدة هي اللي هتفتح اللوحة من المرة الجاية. اكتبها في مكان آمن — اللوحة مش بتوريها تاني.</p></div>
+    </section>
+
+    <section class="view" id="v-bk2">
+      <div class="panel"><h3>نسخة احتياطية</h3>
+        <p style="color:var(--dim);font-size:14px;margin-bottom:14px">نزّل كل بيانات العيادة (حجوزات، خدمات، عروض، إعدادات) في ملف واحد، أو استرجعها من ملف.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn gold" id="exp">تنزيل نسخة</button>
+          <label class="btn ghost" style="cursor:pointer;margin:0">استرجاع ملف<input id="imp" type="file" accept="application/json" hidden></label>
+          <button class="btn ghost" id="reset">مسح البيانات التجريبية</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="admin.js" defer></script>
+</body>
+</html>
